@@ -72,7 +72,8 @@ h2{
   font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:-.01em;
   font-size:clamp(24px,4.6vw,40px);line-height:1.05;margin-bottom:.2em;
 }
-h2 + .adoquin{width:7.5em;margin-bottom:1.4rem}
+h2 + .adoquin{width:7.5em;max-width:100%;margin-bottom:1.4rem}
+h2{display:block;width:fit-content;max-width:100%}
 p{margin:0 0 1rem}
 .nota{font-size:14px;opacity:.85}
 a{color:inherit}
@@ -247,7 +248,7 @@ section[id]{scroll-margin-top:20px}
 </div>
   <aside class="aside" aria-label="Ficha y compra">
     <div class="card comprar">
-      <h2>Ficha</h2><i class="adoquin" style="width:5em;margin-bottom:1rem"></i>
+      <h2>Ficha</h2><i class="adoquin" style="margin-bottom:1rem"></i>
       <dl>
       <dt>Autor</dt><dd>Juan Manuel Rodilla</dd>
       <dt>Editorial</dt><dd>Editorial Tirant Lo Blanch</dd>
@@ -275,6 +276,11 @@ section[id]{scroll-margin-top:20px}
 (function(){var c=document.querySelector('.cover'),b=document.getElementById('barra');
 if(!('IntersectionObserver' in window))return;
 new IntersectionObserver(function(e){var on=!e[0].isIntersecting;b.classList.toggle('on',on);b.setAttribute('aria-hidden',on?'false':'true');b.querySelector('a').tabIndex=on?0:-1},{threshold:0}).observe(c);})();
+
+(function(){
+function fit(){document.querySelectorAll('h2').forEach(function(h){var r=document.createRange();r.selectNodeContents(h);var rs=r.getClientRects();if(!rs.length)return;var l=1e9,x=0;for(var i=0;i<rs.length;i++){if(rs[i].width<1)continue;l=Math.min(l,rs[i].left);x=Math.max(x,rs[i].right)}var u=h.nextElementSibling;if(u&&u.classList.contains('adoquin')){u.style.width=Math.ceil(x-l)+'px'}})}
+fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
 </script>
 </body>
 </html>
